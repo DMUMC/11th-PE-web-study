@@ -26,6 +26,10 @@ spring:
 server:
   # Vercel 컨테이너는 PORT 환경변수로 요청을 받는다
   port: ${PORT:8080}
+  # Vercel은 https를 받아 컨테이너에 http로 넘긴다.
+  # X-Forwarded-Proto 헤더를 읽어야 자기 주소를 https로 알아서
+  # Swagger 서버 주소가 https가 되고, Swagger의 POST가 CORS 403에 걸리지 않는다
+  forward-headers-strategy: framework
 
 jwt:
   # 비어 있으면 서버가 키를 만들어 DB(app_secret 테이블)에 저장해 두고 같이 쓴다
