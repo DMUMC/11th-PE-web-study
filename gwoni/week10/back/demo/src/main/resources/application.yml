@@ -28,7 +28,8 @@ server:
   port: ${PORT:8080}
 
 jwt:
-  secret: ${JWT_SECRET}
+  # 비어 있으면 서버가 키를 만들어 DB(app_secret 테이블)에 저장해 두고 같이 쓴다
+  secret: ${JWT_SECRET:}
   access-expiration: ${JWT_ACCESS_EXPIRATION:3600}
 
 cors:

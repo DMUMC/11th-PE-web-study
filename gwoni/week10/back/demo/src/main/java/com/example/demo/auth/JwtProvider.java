@@ -20,10 +20,13 @@ public class JwtProvider {
     private final long accessExpirationMillis;
 
     public JwtProvider(
-            @Value("${jwt.secret}") String secret,
-            @Value("${jwt.access-expiration}") long accessExpiration
+            @Value("${jwt.secret:}") String secret,
+            @Value("${jwt.access-expiration}") long accessExpiration,
+            JwtSecretStore jwtSecretStore
     ) {
-        this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+        // 10주차: JWT_SECRET이 없으면(Vercel 배포) DB에 저장해 둔 키를 쓴다
+        String signingSecret = secret.isBlank() ? jwtSecretStore.loadOrCreate() : secret;
+        this.key = Keys.hmacShaKeyFor(signingSecret.getBytes(StandardCharsets.UTF_8));
         this.accessExpirationMillis = accessExpiration * 1000;
     }
 
