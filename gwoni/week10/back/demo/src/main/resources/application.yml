@@ -1,10 +1,17 @@
+# 설정 파일은 이것 하나만 쓴다 (로컬·Vercel 공통)
+# 환경마다 다른 값은 환경변수로 받는다.
+#  - 로컬: back/demo/.env 파일 (Git에 올리지 않음, .env.example 참고)
+#  - Vercel: 프로젝트 Environment Variables
 spring:
   application:
     name: demo
+  config:
+    # back/demo/.env가 있으면 읽고, 없으면(Vercel) 그냥 넘어간다
+    import: optional:file:.env[.properties]
   datasource:
-    url: jdbc:mysql://localhost:3306/umc_movie
-    username: root
-    password: root
+    url: ${DB_URL:jdbc:mysql://localhost:3306/umc_movie}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root}
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
@@ -14,6 +21,14 @@ spring:
     error:
       include-message: always
 
+server:
+  # Vercel 컨테이너는 PORT 환경변수로 요청을 받는다
+  port: ${PORT:8080}
+
 jwt:
   secret: ${JWT_SECRET}
   access-expiration: ${JWT_ACCESS_EXPIRATION:3600}
+
+cors:
+  # 로컬 개발 서버 + 배포된 프론트 주소(FRONTEND_ORIGIN, 끝에 / 없이)
+  allowed-origins: http://localhost:3000,http://localhost:5173,http://localhost:5174,${FRONTEND_ORIGIN:http://localhost:3000}

@@ -1,7 +1,7 @@
 package com.example.demo.config;
 
 import com.example.demo.auth.LoginMemberArgumentResolver;
-import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
@@ -10,16 +10,24 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import java.util.List;
 
 @Configuration
-@RequiredArgsConstructor
 public class WebConfig implements WebMvcConfigurer {
 
     private final LoginMemberArgumentResolver loginMemberArgumentResolver;
+    // 10주차: 허용할 프론트 주소를 설정(cors.allowed-origins)에서 읽는다 (배포 프론트는 FRONTEND_ORIGIN 환경변수)
+    private final String[] allowedOrigins;
+
+    public WebConfig(
+            LoginMemberArgumentResolver loginMemberArgumentResolver,
+            @Value("${cors.allowed-origins:http://localhost:3000}") String[] allowedOrigins
+    ) {
+        this.loginMemberArgumentResolver = loginMemberArgumentResolver;
+        this.allowedOrigins = allowedOrigins;
+    }
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")
-                // 9주차: 프론트가 Next.js(기본 포트 3000)로 바뀌어서 3000 추가
-                .allowedOrigins("http://localhost:3000", "http://localhost:5173", "http://localhost:5174")
+                .allowedOrigins(allowedOrigins)
                 .allowedMethods("GET", "POST", "PATCH", "DELETE", "OPTIONS")
                 .allowedHeaders("*");
     }

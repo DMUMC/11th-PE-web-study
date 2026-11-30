@@ -35,3 +35,9 @@ out/
 
 ### VS Code ###
 .vscode/
+
+### 10주차: 비밀 값/키 파일/로그 ###
+*.pem
+.env*
+*.log
+!.env.example
