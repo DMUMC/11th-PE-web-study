@@ -44,7 +44,7 @@
 ./gradlew test --tests '*FavoriteServiceTest'    # 하나만
 ```
 
-- 테스트 DB: `src/test/resources/application.yml` → H2 메모리 DB(`MODE=MySQL`, `ddl-auto: create-drop`), 테스트용 `jwt.secret`
+- 테스트 DB: `src/test/resources/application.yml` → H2 메모리 DB(`MODE=PostgreSQL`, `ddl-auto: create-drop`), 테스트용 `jwt.secret`
 - 의존성: `testRuntimeOnly 'com.h2database:h2'`
 
 | 종류 | 클래스 | 테스트 | 기대 결과 |

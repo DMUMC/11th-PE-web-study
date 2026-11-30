@@ -1,8 +1,8 @@
 # 테스트 전용 설정: 테스트를 돌릴 때는 src/main/resources/application.yml 대신 이 파일이 쓰인다
 spring:
   datasource:
-    # 테스트가 도는 동안만 메모리에 만들어졌다 사라지는 H2 DB (MySQL 문법 호환 모드)
-    url: jdbc:h2:mem:umc_movie;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    # 테스트가 도는 동안만 메모리에 만들어졌다 사라지는 H2 DB (PostgreSQL 문법 호환 모드)
+    url: jdbc:h2:mem:umc_movie;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
     driver-class-name: org.h2.Driver
     username: sa
     password:

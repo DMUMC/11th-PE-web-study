@@ -9,10 +9,12 @@ spring:
     # back/demo/.env가 있으면 읽고, 없으면(Vercel) 그냥 넘어간다
     import: optional:file:.env[.properties]
   datasource:
-    url: ${DB_URL:jdbc:mysql://localhost:3306/umc_movie}
-    username: ${DB_USER:root}
-    password: ${DB_PASSWORD:root}
-    driver-class-name: com.mysql.cj.jdbc.Driver
+    # PostgreSQL. DB_URL/DB_USER/DB_PASSWORD가 없으면
+    # Vercel Neon 연동이 넣어 주는 PGHOST/PGDATABASE/PGUSER/PGPASSWORD를 쓰고, 그것도 없으면 로컬 기본값
+    url: ${DB_URL:jdbc:postgresql://${PGHOST:localhost:5432}/${PGDATABASE:umc_movie}?sslmode=${DB_SSLMODE:prefer}}
+    username: ${DB_USER:${PGUSER:postgres}}
+    password: ${DB_PASSWORD:${PGPASSWORD:postgres}}
+    driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
       ddl-auto: update

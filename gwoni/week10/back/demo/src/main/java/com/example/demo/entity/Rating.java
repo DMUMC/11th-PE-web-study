@@ -39,7 +39,7 @@ public class Rating extends BaseTimeEntity {
     @Column(name = "movie_id", nullable = false)
     private Long movieId;
 
-    @Column(nullable = false, columnDefinition = "TINYINT")
+    @Column(nullable = false, columnDefinition = "SMALLINT")
     private Integer score;
 
     @Column(columnDefinition = "TEXT")
