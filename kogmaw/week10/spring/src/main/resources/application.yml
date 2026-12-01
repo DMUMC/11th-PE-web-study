@@ -1,0 +1,13 @@
+spring:
+  profiles:
+    default: local
+  jpa:
+    open-in-view: false
+server:
+  port: 8080
+jwt:
+  secret: "${JWT_SECRET:}"
+  access-expiration: "${JWT_ACCESS_EXPIRATION:3600}"
+app:
+  cors:
+    allowed-origins: "${FRONTEND_ORIGINS:http://localhost:5173}"
