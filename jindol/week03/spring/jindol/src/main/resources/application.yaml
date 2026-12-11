@@ -1,14 +1,11 @@
 spring:
   application:
     name: "umc-study"
-
-  datasource:
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    url: ${DB_URL}
-    username: ${DB_USER}
-    password: ${DB_PW}
-
+  profiles:
+    default: local
   jpa:
-    hibernate:
-      ddl-auto: validate
     open-in-view: false
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
