@@ -1,0 +1,19 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:week10;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+server:
+  address: 127.0.0.1
+  port: ${PORT:8098}
+jwt:
+  secret: ${DEMO_JWT_SECRET}
+app:
+  cors:
+    allowed-origins: ${FRONTEND_ORIGIN:http://localhost:5173,http://127.0.0.1:5173,http://localhost:5179,http://127.0.0.1:5179,http://localhost:3000,http://127.0.0.1:3000}

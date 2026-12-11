@@ -1,0 +1,22 @@
+[Unit]
+Description=UMC movie API
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=movie-api
+Group=movie-api
+WorkingDirectory=/opt/movie-api
+Environment=SPRING_PROFILES_ACTIVE=prod
+EnvironmentFile=/etc/movie-api.env
+ExecStart=/usr/bin/java -jar /opt/movie-api/movie-api.jar
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
