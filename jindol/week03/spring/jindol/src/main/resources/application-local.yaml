@@ -1,0 +1,11 @@
+# 로컬 개발: 내 컴퓨터의 MySQL, 기존 스키마 검증
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PW}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true

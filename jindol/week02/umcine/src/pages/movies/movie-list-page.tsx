@@ -45,7 +45,7 @@ export function MovieListPage() {
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-6 flex items-center justify-between gap-3">
         <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-          영화 목록
+          지금 인기 있는 영화
         </h1>
         <span className="rounded-full bg-slate-100 px-3 py-1 text-sm text-slate-600">
           총 {movieList.length}편
